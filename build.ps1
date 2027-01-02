@@ -16,7 +16,7 @@ $apiJar="$work/android.jar"
 Invoke-BuildTool "$Tools/aapt2.exe" compile --dir res -o "$work/res.zip"
 Invoke-BuildTool "$Tools/aapt2.exe" link --java "$work/gen" -I $apiJar --manifest AndroidManifest.xml -o "$work/base.apk" "$work/res.zip"
 $sources=(Get-ChildItem src,"$work/gen" -Recurse -Filter '*.java').FullName
-Invoke-BuildTool "$j/javac.exe" -encoding UTF-8 -source 8 -target 8 -bootclasspath $apiJar -d "$work/classes" @sources
+Invoke-BuildTool "$j/javac.exe" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$apiJar;$Tools/core-lambda-stubs.jar" -d "$work/classes" @sources
 [IO.Compression.ZipFile]::CreateFromDirectory("$PWD/$work/classes","$PWD/$work/classes.jar")
 Invoke-BuildTool "$j/java.exe" -cp "$Tools/lib/d8.jar" com.android.tools.r8.D8 --min-api 31 --lib $apiJar --output $work "$work/classes.jar"
 Push-Location $work

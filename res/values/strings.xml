@@ -1,4 +1,11 @@
 <resources>
     <string name="app_name">三星美化组件</string>
-    <string name="description">三针时钟 · 点表盘调节背景透明度</string>
+    <string name="description">昔涟配色 · 点表盘调整数字、透明度或检查更新</string>
+    <style name="ClockDialog" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorAccent">#854471</item>
+        <item name="android:backgroundDimAmount">0.42</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+    </style>
 </resources>

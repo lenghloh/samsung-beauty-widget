@@ -3,4 +3,4 @@
     android:minWidth="110dp" android:minHeight="110dp"
     android:resizeMode="none" android:widgetCategory="home_screen"
     android:initialLayout="@layout/clock" android:previewImage="@drawable/preview"
-    android:description="@string/description" android:updatePeriodMillis="0" />
+    android:description="@string/description" android:updatePeriodMillis="3600000" />
